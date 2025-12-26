@@ -16,12 +16,37 @@
 <body>
     <div class="card">
         <h1>GoneYee World</h1>
-        <input type="text" id="user" placeholder="User Name">
-        <input type="password" id="pass" placeholder="Password">
-        <button onclick="login()">LOGIN</button>
+        <input type="text" id="u" placeholder="User Name">
+        <input type="password" id="p" placeholder="Password">
+        <button type="button" onclick="login()">LOGIN</button>
         <a href="signup.html">Click Here to sign up.</a>
     </div>
+    
     <script>
+        async function login() {
+            const username = document.getElementById('u').value;
+            const password = document.getElementById('p').value;
+    
+            if(!username || !password) return alert("Please fill all fields");
+    
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if(res.ok && data.success) {
+                    localStorage.setItem('u', username);
+                    window.location.href = 'mainchat.html';
+                } else {
+                    alert('Login Failed: Check username/password');
+                }
+            } catch (err) {
+                alert('Server error. Please try again.');
+            }
+        }
+    </script>
         async function login() {
             const res = await fetch('/api/login', {
                 method: 'POST',

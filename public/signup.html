@@ -14,12 +14,38 @@
 <body>
     <div class="card">
         <h1>Join Us</h1>
-        <input type="text" id="u" placeholder="User Name">
-        <input type="password" id="p" placeholder="Password">
-        <input type="text" id="ph" placeholder="Phone">
-        <button onclick="signup()">SUBMIT</button>
+        <input type="text" id="su_u" placeholder="User Name">
+        <input type="password" id="su_p" placeholder="Password">
+        <input type="text" id="su_ph" placeholder="Phone">
+        <button type="button" onclick="signup()">SUBMIT</button>
     </div>
+    
     <script>
+        async function signup() {
+            const username = document.getElementById('su_u').value;
+            const password = document.getElementById('su_p').value;
+            const phone = document.getElementById('su_ph').value;
+    
+            if(!username || !password || !phone) return alert("Please fill all fields");
+    
+            try {
+                const res = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username, password, phone })
+                });
+                const data = await res.json();
+                if(res.ok && data.success) {
+                    localStorage.setItem('u', username);
+                    window.location.href = 'mainchat.html';
+                } else {
+                    alert('Signup failed! User might already exist.');
+                }
+            } catch (err) {
+                alert('Server error. Try again.');
+            }
+        }
+    </script>
         async function signup() {
             const res = await fetch('/api/signup', {
                 method: 'POST',
