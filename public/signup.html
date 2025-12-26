@@ -1,41 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GoneYee World - Sign Up</title>
     <style>
-        body { background-color: #ff007f; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .box { background: #fff; padding: 20px; border-radius: 20px; width: 300px; text-align: center; border: 4px solid #000; }
-        h1 { color: #ff007f; font-size: 24px; }
-        input { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; color: black; }
-        button { background: #ff007f; color: white; border: none; padding: 10px; border-radius: 20px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 10px; }
+        body { background: #ff007f; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif; }
+        .card { background: white; padding: 30px; border-radius: 25px; border: 4px solid #000; width: 85%; max-width: 320px; text-align: center; }
+        h1 { color: #ff007f; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #000; border-radius: 10px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #000; color: white; border: none; border-radius: 10px; font-weight: bold; margin-top: 10px; }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h1>Create Account</h1>
-        <input type="text" id="username" placeholder="User Name">
-        <input type="password" id="password" placeholder="Password">
-        <input type="text" id="phone" placeholder="Phone Number">
-        <button onclick="signup()">SUBMIT & LOGIN</button>
+    <div class="card">
+        <h1>Join Us</h1>
+        <input type="text" id="u" placeholder="User Name">
+        <input type="password" id="p" placeholder="Password">
+        <input type="text" id="ph" placeholder="Phone">
+        <button onclick="signup()">SUBMIT</button>
     </div>
-
     <script>
         async function signup() {
-            const data = {
-                username: document.getElementById('username').value,
-                password: document.getElementById('password').value,
-                phone: document.getElementById('phone').value
-            };
             const res = await fetch('/api/signup', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(data)
+                body: JSON.stringify({username: u.value, password: p.value, phone: ph.value})
             });
-            if(res.ok) {
-                localStorage.setItem('username', data.username);
-                window.location.href = 'mainchat.html';
-            } else { alert('Signup failed! User might already exist.'); }
+            if(res.ok) { localStorage.setItem('u', u.value); window.location.href='mainchat.html'; }
         }
     </script>
 </body>
