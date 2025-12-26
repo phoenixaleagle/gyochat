@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoneYee World - Login</title>
+    <style>
+        body { background-color: #ff007f; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: #fff; padding: 20px; border-radius: 20px; width: 300px; text-align: center; border: 4px solid #000; }
+        h1 { color: #ff007f; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; color: black; }
+        input::placeholder { color: grey; }
+        button { background: #ff007f; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; width: 100%; font-weight: bold; }
+        a { color: #000; text-decoration: none; font-size: 12px; display: block; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>GoneYee World</h1>
+        <input type="text" id="username" placeholder="User Name">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">LOGIN</button>
+        <a href="signup.html">Click Here to sign up.</a>
+    </div>
+
+    <script>
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username, password})
+            });
+            if(res.ok) {
+                localStorage.setItem('username', username);
+                window.location.href = 'mainchat.html';
+            } else { alert('Invalid credentials'); }
+        }
+    </script>
+</body>
+</html>
